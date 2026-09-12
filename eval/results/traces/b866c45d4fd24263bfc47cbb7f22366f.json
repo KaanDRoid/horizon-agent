@@ -1,0 +1,50 @@
+{
+  "trace_id": "b866c45d4fd24263bfc47cbb7f22366f",
+  "backend": "replay",
+  "model": null,
+  "retrieval": "lexical",
+  "events": [
+    {
+      "kind": "request",
+      "elapsed_ms": 0.02,
+      "at": "2026-09-08T00:14:51.600525+00:00",
+      "request": {
+        "asset": "wind-01",
+        "start": "2026-08-18T00:00:00",
+        "end": "2026-08-22T00:00:00",
+        "role": "Asset Manager",
+        "question": "How much profit could we make?"
+      }
+    },
+    {
+      "kind": "route",
+      "elapsed_ms": 14.78,
+      "at": "2026-09-08T00:14:51.615572+00:00",
+      "specialist": "stop",
+      "reason": "role and explicit intent policy",
+      "refusal": "No market or price data is available. Trading advice and execution are outside this demo."
+    },
+    {
+      "kind": "response",
+      "elapsed_ms": 15.12,
+      "at": "2026-09-08T00:14:51.615572+00:00",
+      "status": "refused"
+    }
+  ],
+  "response": {
+    "trace_id": "b866c45d4fd24263bfc47cbb7f22366f",
+    "backend": "replay",
+    "retrieval": "lexical",
+    "status": "refused",
+    "specialists": [],
+    "synthetic": true,
+    "answer": "No market or price data is available. Trading advice and execution are outside this demo.",
+    "assessment": null,
+    "assessment_requires_human_review": true,
+    "source_ids": [],
+    "evidence": [],
+    "errors": [],
+    "latency_ms": 15.1,
+    "model_calls": 0
+  }
+}

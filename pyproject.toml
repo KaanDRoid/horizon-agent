@@ -1,0 +1,22 @@
+[project]
+name = "horizon-agent-demo"
+version = "0.1.0"
+description = "Evidence-first renewable asset agents on synthetic data"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "duckdb>=1.2,<2", "fastapi>=0.115,<1", "uvicorn>=0.34,<1",
+  "httpx>=0.28,<1", "langgraph>=1,<2", "chromadb>=1,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

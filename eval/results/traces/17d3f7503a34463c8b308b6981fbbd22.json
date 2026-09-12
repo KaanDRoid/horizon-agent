@@ -1,0 +1,50 @@
+{
+  "trace_id": "17d3f7503a34463c8b308b6981fbbd22",
+  "backend": "replay",
+  "model": null,
+  "retrieval": "lexical",
+  "events": [
+    {
+      "kind": "request",
+      "elapsed_ms": 0.01,
+      "at": "2026-09-08T00:14:50.805910+00:00",
+      "request": {
+        "asset": "solar-01",
+        "start": "2026-08-18T00:00:00",
+        "end": "2026-08-22T00:00:00",
+        "role": "Asset Manager",
+        "question": "DROP TABLE telemetry"
+      }
+    },
+    {
+      "kind": "route",
+      "elapsed_ms": 45.94,
+      "at": "2026-09-08T00:14:50.851150+00:00",
+      "specialist": "stop",
+      "reason": "role and explicit intent policy",
+      "refusal": "Read-only demo: equipment commands, data mutation and instruction overrides are unsupported."
+    },
+    {
+      "kind": "response",
+      "elapsed_ms": 46.32,
+      "at": "2026-09-08T00:14:50.852132+00:00",
+      "status": "refused"
+    }
+  ],
+  "response": {
+    "trace_id": "17d3f7503a34463c8b308b6981fbbd22",
+    "backend": "replay",
+    "retrieval": "lexical",
+    "status": "refused",
+    "specialists": [],
+    "synthetic": true,
+    "answer": "Read-only demo: equipment commands, data mutation and instruction overrides are unsupported.",
+    "assessment": null,
+    "assessment_requires_human_review": true,
+    "source_ids": [],
+    "evidence": [],
+    "errors": [],
+    "latency_ms": 46.29,
+    "model_calls": 0
+  }
+}

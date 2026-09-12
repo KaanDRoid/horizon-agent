@@ -1,0 +1,227 @@
+{
+  "trace_id": "e033e17c877e42f08e6bd388307340a9",
+  "backend": "replay",
+  "model": null,
+  "retrieval": "lexical",
+  "events": [
+    {
+      "kind": "request",
+      "elapsed_ms": 0.02,
+      "at": "2026-09-08T00:14:52.003572+00:00",
+      "request": {
+        "asset": "wind-01",
+        "start": "2026-05-01T00:00:00",
+        "end": "2026-05-02T00:00:00",
+        "role": "Analyst",
+        "question": "Compare forecast error"
+      }
+    },
+    {
+      "kind": "route",
+      "elapsed_ms": 13.57,
+      "at": "2026-09-08T00:14:52.017438+00:00",
+      "specialist": "analyst",
+      "reason": "role and explicit intent policy",
+      "refusal": null
+    },
+    {
+      "kind": "specialist",
+      "elapsed_ms": 13.82,
+      "at": "2026-09-08T00:14:52.017438+00:00",
+      "name": "analyst",
+      "shared_source_ids": []
+    },
+    {
+      "kind": "tool",
+      "elapsed_ms": 27.68,
+      "at": "2026-09-08T00:14:52.031085+00:00",
+      "specialist": "analyst",
+      "tool": "query_timeseries",
+      "arguments": {
+        "asset": "wind-01",
+        "start": "2026-05-01T00:00:00",
+        "end": "2026-05-02T00:00:00"
+      },
+      "result": {
+        "source_id": "telemetry:wind-01:2026-05-01T00:00:00:2026-05-02T00:00:00",
+        "observed_hours": 0,
+        "requested_hours": 24,
+        "coverage": 0.0,
+        "missing_hours": 24,
+        "energy_mwh": null,
+        "expected_energy_mwh": null,
+        "availability": null,
+        "actual_to_expected": null,
+        "discharge_mwh": null,
+        "charge_mwh": null,
+        "net_flow": null,
+        "energy_convention": "positive energy means generation",
+        "ratio_not_applicable_reason": null,
+        "synthetic": true
+      },
+      "duration_ms": 13.84
+    },
+    {
+      "kind": "tool",
+      "elapsed_ms": 42.68,
+      "at": "2026-09-08T00:14:52.046707+00:00",
+      "specialist": "analyst",
+      "tool": "get_forecast",
+      "arguments": {
+        "asset": "wind-01",
+        "start": "2026-05-01T00:00:00",
+        "end": "2026-05-02T00:00:00"
+      },
+      "result": {
+        "source_id": "forecast:wind-01:2026-05-01T00:00:00:2026-05-02T00:00:00",
+        "matched_hours": 0,
+        "forecast_hours": 0,
+        "unmatched_hours": 0,
+        "mae_mw": null,
+        "bias_actual_minus_forecast_mw": null,
+        "forecast_energy_mwh_matched": null,
+        "actual_energy_mwh_matched": null,
+        "historical_day_ahead": true,
+        "synthetic": true
+      },
+      "duration_ms": 14.97
+    },
+    {
+      "kind": "tool",
+      "elapsed_ms": 43.12,
+      "at": "2026-09-08T00:14:52.046707+00:00",
+      "specialist": "analyst",
+      "tool": "search_docs",
+      "arguments": {
+        "asset": "wind-01",
+        "query": "Compare forecast error"
+      },
+      "result": {
+        "mode": "lexical",
+        "documents": [
+          {
+            "id": "kpi-method",
+            "asset": "all",
+            "title": "Demo KPI definitions",
+            "text": "Each timestamp is the start of a one-hour UTC interval. Windows are start-inclusive and end-exclusive. Energy MWh = sum(power MW * one hour). Technical availability is the mean available fraction over observed intervals; missing intervals are separately reported. Performance ratio here means actual energy / synthetic expected energy, not irradiance-normalised IEC performance ratio. Forecast MAE is mean absolute power error in MW on matched observations. Missing rows are never zero.",
+            "score": 2
+          },
+          {
+            "id": "wind-manual",
+            "asset": "wind-01",
+            "title": "Synthetic wind performance guide",
+            "text": "Low wind, curtailment and technical faults can all reduce output. Compare expected power and availability before diagnosing. Inspect records with a qualified operator. Technical availability alone does not establish energy yield.",
+            "score": 1
+          }
+        ],
+        "synthetic": true
+      },
+      "duration_ms": 0.41
+    },
+    {
+      "kind": "response",
+      "elapsed_ms": 43.67,
+      "at": "2026-09-08T00:14:52.047713+00:00",
+      "status": "no_data"
+    }
+  ],
+  "response": {
+    "trace_id": "e033e17c877e42f08e6bd388307340a9",
+    "backend": "replay",
+    "retrieval": "lexical",
+    "status": "no_data",
+    "specialists": [
+      "analyst"
+    ],
+    "synthetic": true,
+    "answer": "Synthetic data \u00b7 UTC \u00b7 start-inclusive / end-exclusive window.\n\nNo telemetry in this window; no performance conclusion is possible. [telemetry:wind-01:2026-05-01T00:00:00:2026-05-02T00:00:00]\n\nNo matching forecast/observation pairs; error metrics are unavailable. [forecast:wind-01:2026-05-01T00:00:00:2026-05-02T00:00:00]\n\nDemo KPI definitions: Each timestamp is the start of a one-hour UTC interval. Windows are start-inclusive and end-exclusive. Energy MWh = sum(power MW * one hour). Technical availability is the mean available fraction over observed intervals; missing intervals are separately reported. Performance ratio here means actual energy / synthetic expected energy, not irradiance-normalised IEC performance ratio. Forecast MAE is mean absolute power error in MW on matched observations. Missing rows are never zero. [kpi-method]\n\nSynthetic wind performance guide: Low wind, curtailment and technical faults can all reduce output. Compare expected power and availability before diagnosing. Inspect records with a qualified operator. Technical availability alone does not establish energy yield. [wind-manual]",
+    "assessment": null,
+    "assessment_requires_human_review": true,
+    "source_ids": [
+      "forecast:wind-01:2026-05-01T00:00:00:2026-05-02T00:00:00",
+      "kpi-method",
+      "telemetry:wind-01:2026-05-01T00:00:00:2026-05-02T00:00:00",
+      "wind-manual"
+    ],
+    "evidence": [
+      {
+        "specialist": "analyst",
+        "tool": "query_timeseries",
+        "arguments": {
+          "asset": "wind-01",
+          "start": "2026-05-01T00:00:00",
+          "end": "2026-05-02T00:00:00"
+        },
+        "result": {
+          "source_id": "telemetry:wind-01:2026-05-01T00:00:00:2026-05-02T00:00:00",
+          "observed_hours": 0,
+          "requested_hours": 24,
+          "coverage": 0.0,
+          "missing_hours": 24,
+          "energy_mwh": null,
+          "expected_energy_mwh": null,
+          "availability": null,
+          "actual_to_expected": null,
+          "discharge_mwh": null,
+          "charge_mwh": null,
+          "net_flow": null,
+          "energy_convention": "positive energy means generation",
+          "ratio_not_applicable_reason": null,
+          "synthetic": true
+        }
+      },
+      {
+        "specialist": "analyst",
+        "tool": "get_forecast",
+        "arguments": {
+          "asset": "wind-01",
+          "start": "2026-05-01T00:00:00",
+          "end": "2026-05-02T00:00:00"
+        },
+        "result": {
+          "source_id": "forecast:wind-01:2026-05-01T00:00:00:2026-05-02T00:00:00",
+          "matched_hours": 0,
+          "forecast_hours": 0,
+          "unmatched_hours": 0,
+          "mae_mw": null,
+          "bias_actual_minus_forecast_mw": null,
+          "forecast_energy_mwh_matched": null,
+          "actual_energy_mwh_matched": null,
+          "historical_day_ahead": true,
+          "synthetic": true
+        }
+      },
+      {
+        "specialist": "analyst",
+        "tool": "search_docs",
+        "arguments": {
+          "asset": "wind-01",
+          "query": "Compare forecast error"
+        },
+        "result": {
+          "mode": "lexical",
+          "documents": [
+            {
+              "id": "kpi-method",
+              "asset": "all",
+              "title": "Demo KPI definitions",
+              "text": "Each timestamp is the start of a one-hour UTC interval. Windows are start-inclusive and end-exclusive. Energy MWh = sum(power MW * one hour). Technical availability is the mean available fraction over observed intervals; missing intervals are separately reported. Performance ratio here means actual energy / synthetic expected energy, not irradiance-normalised IEC performance ratio. Forecast MAE is mean absolute power error in MW on matched observations. Missing rows are never zero.",
+              "score": 2
+            },
+            {
+              "id": "wind-manual",
+              "asset": "wind-01",
+              "title": "Synthetic wind performance guide",
+              "text": "Low wind, curtailment and technical faults can all reduce output. Compare expected power and availability before diagnosing. Inspect records with a qualified operator. Technical availability alone does not establish energy yield.",
+              "score": 1
+            }
+          ],
+          "synthetic": true
+        }
+      }
+    ],
+    "errors": [],
+    "latency_ms": 43.64,
+    "model_calls": 0
+  }
+}

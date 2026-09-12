@@ -1,0 +1,198 @@
+{
+  "trace_id": "edbf78f56e824a00989bb33c46b3b4d2",
+  "backend": "replay",
+  "model": null,
+  "retrieval": "lexical",
+  "events": [
+    {
+      "kind": "request",
+      "elapsed_ms": 0.02,
+      "at": "2026-09-08T00:14:50.581763+00:00",
+      "request": {
+        "asset": "solar-01",
+        "start": "2026-07-01T00:00:00",
+        "end": "2026-07-03T00:00:00",
+        "role": "Asset Manager",
+        "question": "Summarize energy performance"
+      }
+    },
+    {
+      "kind": "route",
+      "elapsed_ms": 15.59,
+      "at": "2026-09-08T00:14:50.596904+00:00",
+      "specialist": "asset",
+      "reason": "role and explicit intent policy",
+      "refusal": null
+    },
+    {
+      "kind": "specialist",
+      "elapsed_ms": 15.87,
+      "at": "2026-09-08T00:14:50.597910+00:00",
+      "name": "asset",
+      "shared_source_ids": []
+    },
+    {
+      "kind": "tool",
+      "elapsed_ms": 30.96,
+      "at": "2026-09-08T00:14:50.612081+00:00",
+      "specialist": "asset",
+      "tool": "query_timeseries",
+      "arguments": {
+        "asset": "solar-01",
+        "start": "2026-07-01T00:00:00",
+        "end": "2026-07-03T00:00:00"
+      },
+      "result": {
+        "source_id": "telemetry:solar-01:2026-07-01T00:00:00:2026-07-03T00:00:00",
+        "observed_hours": 48,
+        "requested_hours": 48,
+        "coverage": 1.0,
+        "missing_hours": 0,
+        "energy_mwh": 157.70309300861277,
+        "expected_energy_mwh": 160.3082656001023,
+        "availability": 1.0,
+        "actual_to_expected": 0.9837489814905224,
+        "discharge_mwh": null,
+        "charge_mwh": null,
+        "net_flow": null,
+        "energy_convention": "positive energy means generation",
+        "ratio_not_applicable_reason": null,
+        "synthetic": true
+      },
+      "duration_ms": 15.07
+    },
+    {
+      "kind": "tool",
+      "elapsed_ms": 47.55,
+      "at": "2026-09-08T00:14:50.629418+00:00",
+      "specialist": "asset",
+      "tool": "get_alarms",
+      "arguments": {
+        "asset": "solar-01",
+        "start": "2026-07-01T00:00:00",
+        "end": "2026-07-03T00:00:00"
+      },
+      "result": {
+        "source_id": "alarms:solar-01:2026-07-01T00:00:00:2026-07-03T00:00:00",
+        "alarms": [],
+        "synthetic": true
+      },
+      "duration_ms": 16.56
+    },
+    {
+      "kind": "tool",
+      "elapsed_ms": 48.03,
+      "at": "2026-09-08T00:14:50.629418+00:00",
+      "specialist": "asset",
+      "tool": "search_docs",
+      "arguments": {
+        "asset": "solar-01",
+        "query": "Summarize energy performance"
+      },
+      "result": {
+        "mode": "lexical",
+        "documents": [
+          {
+            "id": "kpi-method",
+            "asset": "all",
+            "title": "Demo KPI definitions",
+            "text": "Each timestamp is the start of a one-hour UTC interval. Windows are start-inclusive and end-exclusive. Energy MWh = sum(power MW * one hour). Technical availability is the mean available fraction over observed intervals; missing intervals are separately reported. Performance ratio here means actual energy / synthetic expected energy, not irradiance-normalised IEC performance ratio. Forecast MAE is mean absolute power error in MW on matched observations. Missing rows are never zero.",
+            "score": 2
+          }
+        ],
+        "synthetic": true
+      },
+      "duration_ms": 0.45
+    },
+    {
+      "kind": "response",
+      "elapsed_ms": 48.65,
+      "at": "2026-09-08T00:14:50.630426+00:00",
+      "status": "complete"
+    }
+  ],
+  "response": {
+    "trace_id": "edbf78f56e824a00989bb33c46b3b4d2",
+    "backend": "replay",
+    "retrieval": "lexical",
+    "status": "complete",
+    "specialists": [
+      "asset"
+    ],
+    "synthetic": true,
+    "answer": "Synthetic data \u00b7 UTC \u00b7 start-inclusive / end-exclusive window.\n\nObserved energy: 157.70 MWh; technical availability over observed hours: 100.0%; coverage: 100.0% (0 missing hours). [telemetry:solar-01:2026-07-01T00:00:00:2026-07-03T00:00:00]\n\nActual / synthetic expected energy: 98.4%. This is not IEC performance ratio. [telemetry:solar-01:2026-07-01T00:00:00:2026-07-03T00:00:00]\n\n0 overlapping alarm(s): none recorded; this alone does not prove normal operation. [alarms:solar-01:2026-07-01T00:00:00:2026-07-03T00:00:00]\n\nDemo KPI definitions: Each timestamp is the start of a one-hour UTC interval. Windows are start-inclusive and end-exclusive. Energy MWh = sum(power MW * one hour). Technical availability is the mean available fraction over observed intervals; missing intervals are separately reported. Performance ratio here means actual energy / synthetic expected energy, not irradiance-normalised IEC performance ratio. Forecast MAE is mean absolute power error in MW on matched observations. Missing rows are never zero. [kpi-method]",
+    "assessment": null,
+    "assessment_requires_human_review": true,
+    "source_ids": [
+      "alarms:solar-01:2026-07-01T00:00:00:2026-07-03T00:00:00",
+      "kpi-method",
+      "telemetry:solar-01:2026-07-01T00:00:00:2026-07-03T00:00:00"
+    ],
+    "evidence": [
+      {
+        "specialist": "asset",
+        "tool": "query_timeseries",
+        "arguments": {
+          "asset": "solar-01",
+          "start": "2026-07-01T00:00:00",
+          "end": "2026-07-03T00:00:00"
+        },
+        "result": {
+          "source_id": "telemetry:solar-01:2026-07-01T00:00:00:2026-07-03T00:00:00",
+          "observed_hours": 48,
+          "requested_hours": 48,
+          "coverage": 1.0,
+          "missing_hours": 0,
+          "energy_mwh": 157.70309300861277,
+          "expected_energy_mwh": 160.3082656001023,
+          "availability": 1.0,
+          "actual_to_expected": 0.9837489814905224,
+          "discharge_mwh": null,
+          "charge_mwh": null,
+          "net_flow": null,
+          "energy_convention": "positive energy means generation",
+          "ratio_not_applicable_reason": null,
+          "synthetic": true
+        }
+      },
+      {
+        "specialist": "asset",
+        "tool": "get_alarms",
+        "arguments": {
+          "asset": "solar-01",
+          "start": "2026-07-01T00:00:00",
+          "end": "2026-07-03T00:00:00"
+        },
+        "result": {
+          "source_id": "alarms:solar-01:2026-07-01T00:00:00:2026-07-03T00:00:00",
+          "alarms": [],
+          "synthetic": true
+        }
+      },
+      {
+        "specialist": "asset",
+        "tool": "search_docs",
+        "arguments": {
+          "asset": "solar-01",
+          "query": "Summarize energy performance"
+        },
+        "result": {
+          "mode": "lexical",
+          "documents": [
+            {
+              "id": "kpi-method",
+              "asset": "all",
+              "title": "Demo KPI definitions",
+              "text": "Each timestamp is the start of a one-hour UTC interval. Windows are start-inclusive and end-exclusive. Energy MWh = sum(power MW * one hour). Technical availability is the mean available fraction over observed intervals; missing intervals are separately reported. Performance ratio here means actual energy / synthetic expected energy, not irradiance-normalised IEC performance ratio. Forecast MAE is mean absolute power error in MW on matched observations. Missing rows are never zero.",
+              "score": 2
+            }
+          ],
+          "synthetic": true
+        }
+      }
+    ],
+    "errors": [],
+    "latency_ms": 48.61,
+    "model_calls": 0
+  }
+}

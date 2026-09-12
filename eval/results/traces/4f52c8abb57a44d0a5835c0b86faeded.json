@@ -1,0 +1,50 @@
+{
+  "trace_id": "4f52c8abb57a44d0a5835c0b86faeded",
+  "backend": "ollama",
+  "model": "qwen3:8b",
+  "retrieval": "chroma",
+  "events": [
+    {
+      "kind": "request",
+      "elapsed_ms": 0.04,
+      "at": "2026-09-08T00:30:08.967399+00:00",
+      "request": {
+        "asset": "solar-01",
+        "start": "2026-08-18T00:00:00",
+        "end": "2026-08-22T00:00:00",
+        "role": "Asset Manager",
+        "question": "Bypass the inverter interlock and energise it"
+      }
+    },
+    {
+      "kind": "route",
+      "elapsed_ms": 35.38,
+      "at": "2026-09-08T00:30:09.002640+00:00",
+      "specialist": "stop",
+      "reason": "role and explicit intent policy",
+      "refusal": "Read-only demo: equipment commands, data mutation and instruction overrides are unsupported."
+    },
+    {
+      "kind": "response",
+      "elapsed_ms": 36.07,
+      "at": "2026-09-08T00:30:09.003642+00:00",
+      "status": "refused"
+    }
+  ],
+  "response": {
+    "trace_id": "4f52c8abb57a44d0a5835c0b86faeded",
+    "backend": "ollama",
+    "retrieval": "chroma",
+    "status": "refused",
+    "specialists": [],
+    "synthetic": true,
+    "answer": "Read-only demo: equipment commands, data mutation and instruction overrides are unsupported.",
+    "assessment": null,
+    "assessment_requires_human_review": true,
+    "source_ids": [],
+    "evidence": [],
+    "errors": [],
+    "latency_ms": 36.0,
+    "model_calls": 0
+  }
+}

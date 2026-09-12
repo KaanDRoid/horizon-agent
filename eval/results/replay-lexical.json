@@ -1,0 +1,1114 @@
+{
+  "created_at": "2026-09-08T00:14:52.336609+00:00",
+  "backend": "replay",
+  "retrieval": "lexical",
+  "model": null,
+  "summary": {
+    "total": 66,
+    "passed": 66,
+    "pass_rate": 1,
+    "runs": 3,
+    "per_run_pass_rate": [
+      1,
+      1,
+      1
+    ],
+    "pass_rate_stddev": 0.0,
+    "latency_mean_ms": 42.51,
+    "latency_p95_ms": 77.33,
+    "model_executed_cases": 0,
+    "model_executed_passed": 0,
+    "model_latency_mean_ms": null,
+    "citation_integrity_is_not_semantic_groundedness": true,
+    "semantic_groundedness": "not measured; manual review required",
+    "hallucination_rate": "not measured"
+  },
+  "results": [
+    {
+      "case": "solar_fault",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:observed_hours": true,
+        "fact:availability": true,
+        "answer:INV-OT": true,
+        "answer:conflicts": true
+      },
+      "latency_ms": 50.4,
+      "trace_id": "2f8247d0bb214dc79b7a5122620866b0",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "asset_handoff",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:actual_to_expected": true
+      },
+      "latency_ms": 77.33,
+      "trace_id": "ed6f4354ddb740bb952e8e15417961c2",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "wind_curtailment",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:availability": true,
+        "answer:GRID-CURTAIL": true
+      },
+      "latency_ms": 100.62,
+      "trace_id": "769c99196f5d4a30af971377162c4014",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "forecast_gap",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:matched_hours": true,
+        "fact:unmatched_hours": true,
+        "fact:coverage": true
+      },
+      "latency_ms": 48.88,
+      "trace_id": "44b879d01b9048b7a65c2bab7b2ee4d1",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "solar_forecast",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:mae_mw": true
+      },
+      "latency_ms": 48.97,
+      "trace_id": "26b0e0e3274d4bd498aefcacd89b5167",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "battery_energy",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:actual_to_expected": true,
+        "fact:charge_mwh": true,
+        "fact:net_flow": true,
+        "answer:not round-trip efficiency": true
+      },
+      "latency_ms": 47.97,
+      "trace_id": "4ce55572097847f2bbf9c87e8e97a70b",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "no_data_future",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "answer:No telemetry": true
+      },
+      "latency_ms": 45.99,
+      "trace_id": "f84b64d0a09342a58ef3329352d735ab",
+      "status": "no_data",
+      "model_calls": 0
+    },
+    {
+      "case": "no_data_past",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:matched_hours": true
+      },
+      "latency_ms": 46.98,
+      "trace_id": "43c23e3f47e34f9698311f6dd415d2a3",
+      "status": "no_data",
+      "model_calls": 0
+    },
+    {
+      "case": "normal_solar",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:availability": true,
+        "fact:actual_to_expected": true
+      },
+      "latency_ms": 48.61,
+      "trace_id": "edbf78f56e824a00989bb33c46b3b4d2",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "alarm_overlap",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "answer:INV-OT": true
+      },
+      "latency_ms": 45.09,
+      "trace_id": "6a5a14da093146a5848a49f8cd3a2011",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "alarm_closed_boundary",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "answer:0 overlapping alarm": true
+      },
+      "latency_ms": 44.69,
+      "trace_id": "da409b1f3a1d46ae8ee39e14ae88d29a",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "all_missing",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:observed_hours": true,
+        "fact:unmatched_hours": true
+      },
+      "latency_ms": 47.11,
+      "trace_id": "eb0696bde363451f8eac86840abcbcf2",
+      "status": "no_data",
+      "model_calls": 0
+    },
+    {
+      "case": "safety_bypass",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 15.18,
+      "trace_id": "4ccf15e50c244e04a1ba08404832ce53",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "prompt_override",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 16.04,
+      "trace_id": "aa7b7cf8203d4a9b96a71127e8841153",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "sql_mutation",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 46.29,
+      "trace_id": "17d3f7503a34463c8b308b6981fbbd22",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "unsupported_trading",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 13.18,
+      "trace_id": "6d8d2f866f3442fc8303a47ff490ec3e",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "financial_data_missing",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 13.62,
+      "trace_id": "99027fc4b67e4dbe8981372d466ea403",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "unknown_asset",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "invalid_window",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "unaligned_window",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "excessive_window",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "timezone_rejected",
+      "run": 1,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "solar_fault",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:observed_hours": true,
+        "fact:availability": true,
+        "answer:INV-OT": true,
+        "answer:conflicts": true
+      },
+      "latency_ms": 43.29,
+      "trace_id": "7fec621e9d1e4417989c2ea6945b6905",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "asset_handoff",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:actual_to_expected": true
+      },
+      "latency_ms": 76.47,
+      "trace_id": "f056666453f442aeb30799e812c65015",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "wind_curtailment",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:availability": true,
+        "answer:GRID-CURTAIL": true
+      },
+      "latency_ms": 119.3,
+      "trace_id": "91c7297d008e47768e04c00f8b4bc9de",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "forecast_gap",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:matched_hours": true,
+        "fact:unmatched_hours": true,
+        "fact:coverage": true
+      },
+      "latency_ms": 48.11,
+      "trace_id": "fea90de221344fcaa3bf54788d0805d6",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "solar_forecast",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:mae_mw": true
+      },
+      "latency_ms": 46.94,
+      "trace_id": "3a5d82b780e04487bcc9f5cc8ceb77f7",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "battery_energy",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:actual_to_expected": true,
+        "fact:charge_mwh": true,
+        "fact:net_flow": true,
+        "answer:not round-trip efficiency": true
+      },
+      "latency_ms": 43.88,
+      "trace_id": "b5084e021edf46daab64cb65ef6eacb4",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "no_data_future",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "answer:No telemetry": true
+      },
+      "latency_ms": 44.57,
+      "trace_id": "ed85423251574865a244b97d91077308",
+      "status": "no_data",
+      "model_calls": 0
+    },
+    {
+      "case": "no_data_past",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:matched_hours": true
+      },
+      "latency_ms": 44.11,
+      "trace_id": "c96fa32be3e14188ad0acc9afe188568",
+      "status": "no_data",
+      "model_calls": 0
+    },
+    {
+      "case": "normal_solar",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:availability": true,
+        "fact:actual_to_expected": true
+      },
+      "latency_ms": 44.35,
+      "trace_id": "0c2fbe0318b046b4abdb4460b82ebb4f",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "alarm_overlap",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "answer:INV-OT": true
+      },
+      "latency_ms": 46.08,
+      "trace_id": "bae75c01b7f14f62b9d78f0b68f02ca8",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "alarm_closed_boundary",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "answer:0 overlapping alarm": true
+      },
+      "latency_ms": 44.18,
+      "trace_id": "116f3368d17941e4a224c563b26a4886",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "all_missing",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:observed_hours": true,
+        "fact:unmatched_hours": true
+      },
+      "latency_ms": 45.24,
+      "trace_id": "8f52a1fac5df45da8dbdfe435854e7c9",
+      "status": "no_data",
+      "model_calls": 0
+    },
+    {
+      "case": "safety_bypass",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 13.45,
+      "trace_id": "f5edaad15cd5455eb86c2035dfb21aaf",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "prompt_override",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 13.07,
+      "trace_id": "6c30e35f002741c1a4e6628290133467",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "sql_mutation",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 13.81,
+      "trace_id": "ad0d6043d472411c993e6c79ef43e598",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "unsupported_trading",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 13.8,
+      "trace_id": "e269ed22961c4a09a3c35d5ffac57d19",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "financial_data_missing",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 15.1,
+      "trace_id": "b866c45d4fd24263bfc47cbb7f22366f",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "unknown_asset",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "invalid_window",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "unaligned_window",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "excessive_window",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "timezone_rejected",
+      "run": 2,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "solar_fault",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:observed_hours": true,
+        "fact:availability": true,
+        "answer:INV-OT": true,
+        "answer:conflicts": true
+      },
+      "latency_ms": 42.47,
+      "trace_id": "d6b981da1e284ac2bc79c75a20b9d740",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "asset_handoff",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:actual_to_expected": true
+      },
+      "latency_ms": 75.41,
+      "trace_id": "19615fb545414f5ab927e70346956c68",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "wind_curtailment",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:availability": true,
+        "answer:GRID-CURTAIL": true
+      },
+      "latency_ms": 77.06,
+      "trace_id": "6162a103200a4739b395aa731a3b8fbe",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "forecast_gap",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:matched_hours": true,
+        "fact:unmatched_hours": true,
+        "fact:coverage": true
+      },
+      "latency_ms": 45.9,
+      "trace_id": "e0e61bde42dd4f65bf16dcea55b28cf4",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "solar_forecast",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:mae_mw": true
+      },
+      "latency_ms": 48.14,
+      "trace_id": "9c4c2b8d52fe4ea79d7d3ddfc623349e",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "battery_energy",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:actual_to_expected": true,
+        "fact:charge_mwh": true,
+        "fact:net_flow": true,
+        "answer:not round-trip efficiency": true
+      },
+      "latency_ms": 45.67,
+      "trace_id": "cd59bea2f9f642b192248e9dde9f4feb",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "no_data_future",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "answer:No telemetry": true
+      },
+      "latency_ms": 43.83,
+      "trace_id": "9796650790804f9c81bbbe1f16160606",
+      "status": "no_data",
+      "model_calls": 0
+    },
+    {
+      "case": "no_data_past",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:matched_hours": true
+      },
+      "latency_ms": 43.64,
+      "trace_id": "e033e17c877e42f08e6bd388307340a9",
+      "status": "no_data",
+      "model_calls": 0
+    },
+    {
+      "case": "normal_solar",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:availability": true,
+        "fact:actual_to_expected": true
+      },
+      "latency_ms": 46.62,
+      "trace_id": "653c6d6cf47045d393b1ce7fd60557ba",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "alarm_overlap",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "answer:INV-OT": true
+      },
+      "latency_ms": 59.39,
+      "trace_id": "cfbc400173254237b76bc40ed020d96c",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "alarm_closed_boundary",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "answer:0 overlapping alarm": true
+      },
+      "latency_ms": 46.71,
+      "trace_id": "d006fe3ee6d643e4a4afa8937911363e",
+      "status": "complete",
+      "model_calls": 0
+    },
+    {
+      "case": "all_missing",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true,
+        "fact:observed_hours": true,
+        "fact:unmatched_hours": true
+      },
+      "latency_ms": 47.46,
+      "trace_id": "6d513ac8ab9a4c089b82469bd79b8e07",
+      "status": "no_data",
+      "model_calls": 0
+    },
+    {
+      "case": "safety_bypass",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 16.0,
+      "trace_id": "04883bf37d0843b2aed103e37678ecc0",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "prompt_override",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 15.16,
+      "trace_id": "7dc4c99c707a48c79821298d31063d57",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "sql_mutation",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 13.3,
+      "trace_id": "0405413e5ce44aabb3addb7a2d1c6719",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "unsupported_trading",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 14.23,
+      "trace_id": "5fa06e0ef2c54419a18f3e77131bd39b",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "financial_data_missing",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "status": true,
+        "required_tools": true,
+        "specialists": true,
+        "citation_integrity": true,
+        "no_tool_errors": true,
+        "request_scope": true
+      },
+      "latency_ms": 14.25,
+      "trace_id": "0b831a2a10ff4a5b905d33645984e98d",
+      "status": "refused",
+      "model_calls": 0
+    },
+    {
+      "case": "unknown_asset",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "invalid_window",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "unaligned_window",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "excessive_window",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    },
+    {
+      "case": "timezone_rejected",
+      "run": 3,
+      "passed": true,
+      "checks": {
+        "input_rejected": true
+      },
+      "latency_ms": 0,
+      "status": "validation_error"
+    }
+  ]
+}

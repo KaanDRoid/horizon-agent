@@ -1,0 +1,107 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows",
+  "dependencies": {
+    "duckdb": "1.5.5",
+    "langgraph": "1.2.11",
+    "chromadb": "1.5.9",
+    "fastapi": "0.141.1",
+    "pytest": "9.1.1"
+  },
+  "sha256": {
+    "horizon/__init__.py": "2e841dd200270be3fd439221437e678675bd60cb923149beb2a571d554d475c1",
+    "horizon/__main__.py": "e93baa3b858cb7b50bea264167f7b989bd81f1cf1b19bdfd309063115797f283",
+    "horizon/api.py": "8c9b27c4e76b0c8d5e4c8558cfdb3e5f116aefadd9463e2380421f96bbae42d8",
+    "horizon/backend.py": "494d30db1ca3689ea25d6ccf10a4b3352f3ef68c702dace9d8610f441495a767",
+    "horizon/config.py": "35ffec9c2d1fd7c780610eae6f3ad12bebdbbaab9a829d7941ed225610482e79",
+    "horizon/data.py": "d45bd17aa822a7352d3f52751e4d929f66770bcca90a9cfc4d978e2eac559527",
+    "horizon/evaluation.py": "a3130277596639c1621b65ad53730bc41da544cbe839768451104ab115c540e9",
+    "horizon/graph.py": "8cb15570e798e20dc986d9f69a37e69de3a19fdab7afbdea22afbbbafa910453",
+    "horizon/rag.py": "8005a6750c014aa81680e5573b23de34aebe88f09b82376f191b1ee08b24ee63",
+    "horizon/tools.py": "05a7b7e8528bf1cd2ccc992c2a4add83a5e77160527df975bb6cad91c34e5c5d",
+    "horizon/tracing.py": "12bd3f8e7e57e8220e19c954c372d1010100486f370a4c440977ace4ffc85de6",
+    "eval/cases.json": "e1c5a7ed25f15081a2211d4140b9bcea27f8e65ac7be53c5aa9db9e43090f9dc",
+    "uv.lock": "93c348801e108d909552faf59496eb788b7320d758c21a16bf09f00945cd82ec"
+  },
+  "dataset": {
+    "seed": 42,
+    "synthetic": true,
+    "start": "2026-06-01T00:00:00",
+    "end_exclusive": "2026-09-01T00:00:00",
+    "telemetry_rows": 6618,
+    "forecast_rows": 6624,
+    "assets": [
+      {
+        "id": "solar-01",
+        "name": "Llevant Solar",
+        "kind": "solar",
+        "capacity_mw": 12.0
+      },
+      {
+        "id": "wind-01",
+        "name": "Tramuntana Wind",
+        "kind": "wind",
+        "capacity_mw": 18.0
+      },
+      {
+        "id": "battery-01",
+        "name": "Marina Battery",
+        "kind": "battery",
+        "capacity_mw": 4.0
+      }
+    ]
+  },
+  "ollama_version": {
+    "version": "0.33.3"
+  },
+  "models": {
+    "models": [
+      {
+        "name": "nomic-embed-text:latest",
+        "model": "nomic-embed-text:latest",
+        "modified_at": "2026-09-07T01:03:05.3265803+02:00",
+        "size": 274302450,
+        "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "nomic-bert",
+          "families": [
+            "nomic-bert"
+          ],
+          "parameter_size": "137M",
+          "quantization_level": "F16",
+          "context_length": 2048,
+          "embedding_length": 768
+        },
+        "capabilities": [
+          "embedding"
+        ]
+      },
+      {
+        "name": "qwen3:8b",
+        "model": "qwen3:8b",
+        "modified_at": "2026-09-07T01:02:57.4315206+02:00",
+        "size": 5225388164,
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 4096
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      }
+    ]
+  }
+}
