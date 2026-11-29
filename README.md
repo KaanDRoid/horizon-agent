@@ -1,8 +1,14 @@
 # Horizon Agent Lab
 
-A local demo for investigating renewable energy assets with specialised agents, cited evidence and inspectable execution traces. All assets, telemetry, forecasts, alarms and documents are **synthetic**. This is a prototype on synthetic data, not a production deployment.
+Investigate why a renewable-energy asset underperformed, see the records behind the explanation, and identify what still needs human review. Horizon routes each investigation to specialised agents and shows the tool calls, cited evidence and uncertainty in an inspectable trace.
 
-The demo answers an operational question: **why did an asset underperform, which records support the explanation, and what still needs human verification?**
+| Evaluation mode | Contract checks |
+|---|---:|
+| Deterministic replay (22 cases, 3 runs) | 66/66 |
+| Local Ollama + Chroma (22 cases, 2 runs) | 44/44 |
+| Ollama subset that actually invoked the model | 24/24 |
+
+These are contract checks, not a measure of semantic accuracy. Start with the [sample investigations and saved traces](docs/examples/README.md) or [run the replay demo locally](#run-on-windows) without downloading a model.
 
 ## Run on Windows
 
@@ -96,6 +102,10 @@ Measured on the prepared Windows / RTX 5060 Laptop machine:
 The remaining 20 actual-backend checks exercised validation/refusal policy without inference. The [report](report.md) also records remaining semantic errors in model prose; the above scores do not conceal or measure them.
 
 See [report.md](report.md) for measured results and production gaps, and [docs/demo-script.md](docs/demo-script.md) for a short presentation script.
+
+## Limitations
+
+All assets, telemetry, forecasts, alarms and documents are synthetic. Horizon is a local prototype, not a production deployment. The saved traces let you inspect the evidence and tool calls without running a model. They do not establish accuracy on real assets.
 
 ## Optional container
 
